@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exists a formal power series $A(x)=\\sum_{k\\ge 0}a(k)x^k\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ satisfying",
+      "id": "existence",
+      "lean_fragment": "  (∃ A : PowerSeries ℚ, hannaA365574IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All arithmetic is formal in $\\mathbb{Q}[[x]]$. The normalization $A(0)=1$ makes $A(x)^n$ invertible there.",
+      "id": "normalization",
+      "lean_fragment": "def hannaA365574IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[x^{n-1}]\\frac{(1+(n+1)xA(x))^n}{A(x)^n}=n(n+2)^{n-2}\n\\qquad(n\\in\\mathbb{N},\\ n>1).\n$$",
+      "id": "diagonal-identity",
+      "lean_fragment": "    ∀ n : ℕ, 1 < n →\n      coeff (n - 1) ((1 + C ((n : ℚ) + 1) * X * A) ^ n * (A ^ n)⁻¹) =\n        (n : ℚ) * ((n : ℚ) + 2) ^ (n - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such series and every $k\\ge 0$, the coefficient $a(k)$ is an integer",
+      "id": "integral-coefficients",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, hannaA365574IsGF A →\n      ∀ k : ℕ, ∃ m : ℤ, coeff k A = (m : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is odd if and only if $k=2^j-2$ for some integer $j\\ge 1$.",
+      "id": "parity-biconditional",
+      "lean_fragment": "        (Odd m ↔ ∃ n : ℕ, 1 ≤ n ∧ k = 2 ^ n - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13b7a20715ee1ded9be052221260202d6c6f9657",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target requires a normalized rational series to exist and requires every series satisfying the diagonal coefficient identity to have integral coefficients with the specified odd support.",
+      "credit": "Paul D. Hanna is credited for OEIS A365574 Conjecture 1. The complete Lean proof is credited to the fixed TrureTuring declaration HannaLagrangeParity.result.",
+      "motivation": "The conjecture asks which coefficients of an implicitly specified formal series are odd. Its index pattern consists of powers of two shifted down by two.",
+      "statement": "Show that there exists a formal power series $A(x)=\\sum_{k\\ge 0}a(k)x^k\\in\\mathbb{Q}[[x]]$ with $A(0)=1$ satisfying\n\n$$\n[x^{n-1}]\\frac{(1+(n+1)xA(x))^n}{A(x)^n}=n(n+2)^{n-2}\n\\qquad(n\\in\\mathbb{N},\\ n>1).\n$$\n\nProve that for every such series and every $k\\ge 0$, the coefficient $a(k)$ is an integer and is odd if and only if $k=2^j-2$ for some integer $j\\ge 1$.",
+      "title": "Hanna’s Lagrange parity conjecture (OEIS A365574, No. 1)"
+    },
+    "zh": {
+      "contribution": "冻结命题要求归一化的有理形式幂级数存在，并要求每个满足定义恒等式的级数在所有自然数下标上有整数系数，且奇数系数的下标恰为二的正整数次幂减二。",
+      "credit": "Paul D. Hanna 在 OEIS A365574 评论栏提出猜想 1。TrureTuring 的固定声明 HannaLagrangeParity.result 给出完整的 Lean 证明。",
+      "motivation": "这个猜想考察一个由对角系数恒等式隐式定义的形式幂级数，要求确定哪些下标上的系数为奇数。",
+      "statement": "证明存在形式幂级数 $A(x)=\\sum_{k\\ge 0}a(k)x^k\\in\\mathbb{Q}[[x]]$，满足 $A(0)=1$ 以及下列系数恒等式\n\n$$\n[x^{n-1}]\\frac{(1+(n+1)xA(x))^n}{A(x)^n}=n(n+2)^{n-2}\n\\qquad(n\\in\\mathbb{N},\\ n>1).\n$$\n\n证明对每个满足上述条件的级数和每个 $k\\ge 0$，系数 $a(k)$ 都是整数，且 $a(k)$ 为奇数当且仅当存在整数 $j\\ge 1$ 使 $k=2^j-2$。",
+      "title": "Hanna 的拉格朗日奇偶性猜想（OEIS A365574，第 1 条）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052157-1B01-HannaA365574LagrangeParityConjectureOne",
+  "review_scope": {
+    "boundary_cases": "The first identity is at n equal to two, so its right-hand exponent is zero. Degree zero is included and is odd, with positive exponent witness one.",
+    "correspondence": {
+      "conclusion": "A series exists, and every such series has an integer coefficient at every natural index. That integer is odd exactly at indices two less than a positive power of two.",
+      "correspondence": "The quotient becomes a product by the formal inverse, coefficient extraction becomes coeff, and an integer cast supplies the integer interpretation of each rational coefficient.",
+      "definitions": "The ordinary generating coefficients are taken from a formal series over the rationals. Constant coefficient one matches the source example and makes the denominator a unit.",
+      "hypotheses": "The series satisfies its normalization and the diagonal identity for every natural n greater than one. These conditions alone govern the universal conclusion.",
+      "reviewer": "site-review-QAeF5extvEHCevlVcZmzIw_5MkV1c7sNCLVjNXU8GRs",
+      "scope": "The registration concerns Conjecture 1. It makes existence and integrality explicit, and the separate modulo 16 conjecture and closed form question have their own source coordinates.",
+      "source_statement": "OEIS A365574 revision #26 gives the defining identity in %N and %F (1) and the oddness biconditional in the first %C entry."
+    },
+    "dependencies": "The frozen target imports Mathlib. The complete proof is cited separately from the pinned TrureTuring declaration whose IsGF and claim give the same proposition.",
+    "domains": "A belongs to the rational formal power series ring. The identity parameter and coefficient index are natural numbers. The coefficient witness is an integer and the parity exponent is a positive natural number.",
+    "nonvacuity": "The first conjunct asserts existence under the very predicate used by the universal implication. The pinned result supplies the normalized witness canonicalA.",
+    "preparer": "site-publication-13b7a20715ee1ded9be052221260202d6c6f9657",
+    "reviewer": "site-review-QAeF5extvEHCevlVcZmzIw_5MkV1c7sNCLVjNXU8GRs",
+    "source_sha256": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621",
+    "target_digest": "e1d7e6778668a1da3c2fd0070fabf188906be1c945367c345346f572f30f2693"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A365574, revision #26, first Comments (%C) entry, “Conjecture 1: a(k) is odd iff k = 2^n - 2 for n >= 1.” The defining coefficient identity is in %N and %F (1), with zero-based indexing and normalization in %O and %e.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna poses the parity assertion as Conjecture 1 in OEIS A365574. TrureTuring proves existence, integrality and the parity biconditional in D5.S3.Combinatorics.PowerSeries.HannaLagrangeParity.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "13b7a20715ee1ded9be052221260202d6c6f9657",
+    "sha256": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621"
+  },
+  "source_digest": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621",
+  "sources": {
+    "README.md": {
+      "sha256": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef hannaA365574IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ n : ℕ, 1 < n →\n      coeff (n - 1) ((1 + C ((n : ℚ) + 1) * X * A) ^ n * (A ^ n)⁻¹) =\n        (n : ℚ) * ((n : ℚ) + 2) ^ (n - 2)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA365574IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA365574IsGF A →\n      ∀ k : ℕ, ∃ m : ℤ, coeff k A = (m : ℚ) ∧\n        (Odd m ↔ ∃ n : ℕ, 1 ≤ n ∧ k = 2 ^ n - 2)\n",
+    "state": "preparing",
+    "target_digest": "e1d7e6778668a1da3c2fd0070fabf188906be1c945367c345346f572f30f2693"
+  },
+  "target_id": "proposition"
+}
