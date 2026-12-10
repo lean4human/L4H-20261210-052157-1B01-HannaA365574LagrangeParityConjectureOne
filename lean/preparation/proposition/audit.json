@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The witness has a degree zero coefficient equal to one. Its first required diagonal identity is at n equal to two.",
+      "clause": "existence",
+      "conclusion": "The Lean existential supplies precisely the existence asserted in the first sentence of the frozen manuscript.",
+      "definitions": "The series uses ordinary coefficients indexed from zero. The predicate combines constant coefficient one and the diagonal identities.",
+      "dependencies": "The target existential uses Mathlib rational formal power series and the local generating predicate. The cited proof supplies the witness.",
+      "hypotheses": "There are no external hypotheses on existence. The normalization and the full identity must hold for the same witness.",
+      "nonvacuity": "The existential conjunct supplies a series to which the universal coefficient conclusion applies. The pinned result exhibits canonicalA.",
+      "quantifiers": "The first conjunct existentially binds a single rational formal series satisfying the predicate for every admissible n.",
+      "scope_and_credit": "OEIS defines the sequence by its generating function. The frozen target makes existence of a series with that specification explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source begins with a(0) equal to one, and the odd support includes k equal to zero with exponent witness one.",
+      "clause": "normalization",
+      "conclusion": "The clause fixes degree zero to one and makes the inverse of A to the nth power in the coefficient identity meaningful.",
+      "definitions": "Evaluating a formal series at zero means taking constantCoeff. The unit constant coefficient makes every power of A a unit.",
+      "dependencies": "Mathlib provides constantCoeff and inversion on rational formal series. The source example supplies the normalization.",
+      "hypotheses": "The rational coefficient ring and constant coefficient one are stated explicitly. Invertibility follows within that ring.",
+      "nonvacuity": "The opening existential uses the same normalized predicate. In the cited proof canonicalA satisfies this predicate.",
+      "quantifiers": "The constant coefficient condition applies to the witness and to every series tested by the universal conclusion.",
+      "scope_and_credit": "The normalization comes from the zero-based expansion in the OEIS example and forms part of the series specification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the requested coefficient has degree one and the right-hand exponent is zero. The domain starts at this n.",
+      "clause": "diagonal-identity",
+      "conclusion": "The result is equality to n times the power of n plus two with exponent n minus two, calculated in the rationals.",
+      "definitions": "Coeff extracts degree n minus one of the product of the indicated numerator power and the inverse of the entire denominator power.",
+      "dependencies": "Mathlib interprets X as the formal variable and C as the embedding of a constant coefficient. Division is expressed by multiplication by inverse.",
+      "hypotheses": "The normalization makes the denominator invertible. The range n greater than one makes both subtractions ordinary nonnegative indices.",
+      "nonvacuity": "The target includes an A satisfying every identity. The pinned witness canonicalA is asserted to satisfy the same IsGF predicate.",
+      "quantifiers": "A single A must satisfy the identity for every natural n greater than one. The cutoff is exactly the range printed in the source.",
+      "scope_and_credit": "OEIS %N and %F (1) give this defining identity. The other displayed identities in the entry are outside the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal domain includes k equal to zero, where normalization gives the integer witness one. No restriction to positive k is imposed.",
+      "clause": "integral-coefficients",
+      "conclusion": "The existential integer witness expresses exactly that a(k) belongs to the integers embedded in the rational coefficient field.",
+      "definitions": "The kth coefficient has type rational. The equality casts m from the integers to the rationals using their canonical injection.",
+      "dependencies": "The clause uses Mathlib ordinary coefficients and the integer-to-rational cast. The fixed result explicitly provides the integral witness.",
+      "hypotheses": "The only hypothesis on A is the generating predicate. Coefficient integrality is required in the consequence.",
+      "nonvacuity": "The separate existence conjunct gives at least one series, and every such series must meet the coefficient requirement at every k.",
+      "quantifiers": "For each rational series satisfying the predicate and each natural index k, Lean requires an integer witness m for that coefficient.",
+      "scope_and_credit": "Hanna presents a sequence with integer terms and states oddness for its coefficients. The frozen claim makes the integer meaning explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero, j equal to one yields zero and the coefficient is one. The exponent range starts at one as in Conjecture 1.",
+      "clause": "parity-biconditional",
+      "conclusion": "Both implications are required. An odd coefficient yields an allowed index, and every allowed index has an odd coefficient.",
+      "definitions": "Odd is applied to the integer witness. A natural exponent constrained to be at least one represents exactly an integer j at least one.",
+      "dependencies": "The target uses Mathlib integer oddness and natural exponentiation. The pinned upstream claim contains the same two implications.",
+      "hypotheses": "The series must satisfy the normalized generating identity. The exponent bound gives two to the exponent at least two, so subtraction is exact.",
+      "nonvacuity": "There is a series by the first conjunct. At each k the companion coefficient equality ties the oddness test to its actual coefficient.",
+      "quantifiers": "For each admissible series and each natural k, the same integer coefficient witness obeys the equivalence with an existential exponent.",
+      "scope_and_credit": "Hanna’s first OEIS conjecture supplies the biconditional. The fixed TrureTuring result is credited for the complete formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32f5d34cb0fe5e2d0a4f5ba647ff53386a051f6f8f5c6610b89c31bf574e30a9",
+  "repository": "lean4human/L4H-20261210-052157-1B01-HannaA365574LagrangeParityConjectureOne",
+  "reviewer_operation": "site-review-QAeF5extvEHCevlVcZmzIw_5MkV1c7sNCLVjNXU8GRs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript explicitly includes the normalized series, existence, the defining diagonal identity for every natural n greater than one, and the integral coefficient and oddness biconditional at every natural index of every such series. These obligations cover the generating function specification in OEIS A365574 %N and %F (1), the zero index in %O and the constant coefficient in %e, and the full two-way assertion in the first %C entry. The second %C entry asks for a congruence modulo 16 and the third asks for a closed form. They are separate questions.",
+  "source_digest": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621",
+  "target_id": "proposition"
+}
