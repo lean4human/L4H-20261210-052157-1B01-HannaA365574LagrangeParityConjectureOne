@@ -24,6 +24,30 @@
           "value": "这个级数由对角系数恒等式隐式定义，猜想刻画了它的全部奇数系数所在的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The first identity is at n equal to two, so its right-hand exponent is zero. Degree zero is included and is odd, with positive exponent witness one.",
+        "correspondence": {
+          "conclusion": "A series exists, and every such series has an integer coefficient at every natural index. That integer is odd exactly at indices two less than a positive power of two.",
+          "correspondence": "The quotient becomes a product by the formal inverse, coefficient extraction becomes coeff, and an integer cast supplies the integer interpretation of each rational coefficient.",
+          "definitions": "The ordinary generating coefficients are taken from a formal series over the rationals. Constant coefficient one matches the source example and makes the denominator a unit.",
+          "hypotheses": "The series satisfies its normalization and the diagonal identity for every natural n greater than one. These conditions alone govern the universal conclusion.",
+          "reviewer": "site-review-QAeF5extvEHCevlVcZmzIw_5MkV1c7sNCLVjNXU8GRs",
+          "scope": "The registration concerns Conjecture 1. It makes existence and integrality explicit, and the separate modulo 16 conjecture and closed form question have their own source coordinates.",
+          "source_statement": "OEIS A365574 revision #26 gives the defining identity in %N and %F (1) and the oddness biconditional in the first %C entry."
+        },
+        "dependencies": "The frozen target imports Mathlib. The complete proof is cited separately from the pinned TrureTuring declaration whose IsGF and claim give the same proposition.",
+        "domains": "A belongs to the rational formal power series ring. The identity parameter and coefficient index are natural numbers. The coefficient witness is an integer and the parity exponent is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "f64c4fae5a7ea2b54ddc4ad578e19f678225bfe8b574135afdcf74f109487b48",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32f5d34cb0fe5e2d0a4f5ba647ff53386a051f6f8f5c6610b89c31bf574e30a9"
+        },
+        "nonvacuity": "The first conjunct asserts existence under the very predicate used by the universal implication. The pinned result supplies the normalized witness canonicalA.",
+        "preparer": "site-publication-13b7a20715ee1ded9be052221260202d6c6f9657",
+        "reviewer": "site-review-QAeF5extvEHCevlVcZmzIw_5MkV1c7sNCLVjNXU8GRs",
+        "source_sha256": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621",
+        "target_digest": "e1d7e6778668a1da3c2fd0070fabf188906be1c945367c345346f572f30f2693"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "13b7a20715ee1ded9be052221260202d6c6f9657",
         "sha256": "854f3cedb85667b81b56a24891364baf3a09d96f8042b9707610596d26332621"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e1d7e6778668a1da3c2fd0070fabf188906be1c945367c345346f572f30f2693"
     }
   }
